@@ -12,21 +12,26 @@ export const register = async (req, res) => {
             return res.status(400).json({ message: "Password do not match" });
         }
 
-        const user = await User.findOne({ username });
+        const user = await User.findOne(
+            { 
+                username: username 
+            }
+        );
         if (user) {
-            return res.status(400).json({ message: "Username already exit try different" });
+            return res.status(400).json({ message: "User already exists " });
         }
-        const hashedPassword = await bcrypt.hash(password, 10);
+        const salt = bcrypt.genSaltSync(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
 
-        // profilePhoto
-        const maleProfilePhoto = `https://avatar.iran.liara.run/public/boy?username=${username}`;
-        const femaleProfilePhoto = `https://avatar.iran.liara.run/public/girl?username=${username}`;
+      
+        const ProfilePhoto = `https://avatar.iran.liara.run/public/boy?username=${username}`;
+
 
         await User.create({
             fullName,
             username,
             password: hashedPassword,
-            profilePhoto: gender === "male" ? maleProfilePhoto : femaleProfilePhoto,
+            profilePhoto: ProfilePhoto,
             gender
         });
         return res.status(201).json({
@@ -43,7 +48,9 @@ export const login = async (req, res) => {
         if (!username || !password) {
             return res.status(400).json({ message: "All fields are required" });
         };
-        const user = await User.findOne({ username });
+        const user = await User.findOne(
+            { username }
+        );
         if (!user) {
             return res.status(400).json({
                 message: "Incorrect username or password",
@@ -57,11 +64,10 @@ export const login = async (req, res) => {
                 success: false
             })
         };
-        const tokenData = {
-            userId: user._id
-        };
 
-        const token = await jwt.sign(tokenData, process.env.JWT_SECRET_KEY, { expiresIn: '1d' });
+        const token = jwt.sign({
+            userId: user._id
+        }, process.env.JWT_SECRET_KEY, { expiresIn: '1d' });
 
         return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'strict' }).json({
             _id: user._id,

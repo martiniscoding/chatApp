@@ -8,13 +8,16 @@ import { BASE_URL } from '..';
 const SendInput = () => {
     const [message, setMessage] = useState("");
     const dispatch = useDispatch();
-    const {selectedUser} = useSelector(store=>store.user);
+    const {selectedUser,otherUsers} = useSelector(store=>store.user);
     const {messages} = useSelector(store=>store.message);
 
     const onSubmitHandler = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post(`${BASE_URL}/api/v1/message/send/${selectedUser?._id}`, {message}, {
+            console.log(selectedUser)
+            console.log(otherUsers)
+            console.log(messages)
+            const res = await axios.post(`${BASE_URL}/api/v1/message/send/${selectedUser._id}`, {message}, {
                 headers:{
                     'Content-Type':'application/json'
                 },
@@ -27,7 +30,7 @@ const SendInput = () => {
         setMessage("");
     }
     return (
-        <form onSubmit={onSubmitHandler} className='px-4 my-3'>
+        <form onSubmit={onSubmitHandler} className='px-4 my-1'>
             <div className='w-full relative'>
                 <input
                     value={message}

@@ -14,12 +14,12 @@ export const BASE_URL="http://localhost:8080"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
+  
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <App />
         <Toaster />
       </PersistGate>
     </Provider>
-  </React.StrictMode>
+ 
 );

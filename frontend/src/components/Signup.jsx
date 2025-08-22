@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import axios from "axios";
 import toast from "react-hot-toast";
@@ -15,7 +15,14 @@ const Signup = () => {
   });
   const navigate = useNavigate();
   const handleCheckbox = (gender) => {
-    setUser({ ...user, gender });
+    setUser(
+      (prev)=>{
+        return {
+          ...prev,
+           gender:gender 
+        }
+      }
+    );
   }
   const onSubmitHandler = async (e) => {
     e.preventDefault();
@@ -42,6 +49,17 @@ const Signup = () => {
       gender: "",
     })
   }
+
+  function setSignup(e){
+      setUser(
+        (prev)=>{
+          return {
+            ...prev,
+            [e.target.name]:e.target.value
+          }
+        }
+      )
+  }
   return (
     <div className="min-w-96 mx-auto">
       <div className='w-full p-6 rounded-lg shadow-md bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border border-gray-100'>
@@ -53,7 +71,8 @@ const Signup = () => {
             </label>
             <input
               value={user.fullName}
-              onChange={(e) => setUser({ ...user, fullName: e.target.value })}
+              name='fullName'
+              onChange={setSignup}
               className='w-full input input-bordered h-10'
               type="text"
               placeholder='Full Name' />
@@ -64,7 +83,8 @@ const Signup = () => {
             </label>
             <input
               value={user.username}
-              onChange={(e) => setUser({ ...user, username: e.target.value })}
+              name='username'
+              onChange={setSignup}
               className='w-full input input-bordered h-10'
               type="text"
               placeholder='Username' />
@@ -75,7 +95,8 @@ const Signup = () => {
             </label>
             <input
               value={user.password}
-              onChange={(e) => setUser({ ...user, password: e.target.value })}
+              name='password'
+             onChange={setSignup}
               className='w-full input input-bordered h-10'
               type="password"
               placeholder='Password' />
@@ -86,7 +107,8 @@ const Signup = () => {
             </label>
             <input
               value={user.confirmPassword}
-              onChange={(e) => setUser({ ...user, confirmPassword: e.target.value })}
+              name='confirmPassword'
+              onChange={setSignup}
               className='w-full input input-bordered h-10'
               type="password"
               placeholder='Confirm Password' />

@@ -20,7 +20,7 @@ const router = createBrowserRouter([
     element:<Signup/>
   },
   {
-    path:"/login",
+    path:"/login", 
     element:<Login/>
   },
 
@@ -54,7 +54,7 @@ function App() {
   },[authUser]);
 
   return (
-    <div className="p-4 h-screen flex items-center justify-center">
+    <div className=" w-screen h-screen flex items-center justify-center">
       <RouterProvider router={router}/>
     </div>
 
